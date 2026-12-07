@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- ── WEBVIEW ── -->
+    <WebView
+        android:id="@+id/webView3D"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- ── SOL ÜST: SENSOR BİLGİSİ ── -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvSensorInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:padding="8dp"
+            android:text="Sensor Data Loading..."
+            android:background="#AA000000"
+            android:minWidth="150dp" />
+    </LinearLayout>
+
+    <!-- ── 4D DERINLIK KONTROLÜ — alt barın üstünde, sadece 4D modda görünür ── -->
+    <LinearLayout
+        android:id="@+id/layoutDepthControl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="56dp"
+        android:orientation="vertical"
+        android:background="#CC000000"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="4dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvDepthLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Depth: 0.0 m"
+            android:textColor="#00E5FF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <SeekBar
+            android:id="@+id/seekBarDepth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="4"
+            android:progress="0"
+            android:progressTint="#00E5FF"
+            android:thumbTint="#00E5FF"/>
+
+    </LinearLayout>
+
+    <!-- ── ALT BAR: BUTONLAR — her zaman sabit ── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:background="#EE000000"
+        android:weightSum="5">
+
+        <!-- 2D / 3D -->
+        <Button
+            android:id="@+id/btn2DView"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/btn_2d_view"
+            android:textSize="9sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#222244"
+            android:layout_marginEnd="2dp"/>
+
+        <!-- 4D -->
+        <Button
+            android:id="@+id/btn4DView"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/btn_4d_view"
+            android:textSize="9sp"
+            android:textAllCaps="false"
+            android:textColor="#00E5FF"
+            android:backgroundTint="#002233"
+            android:layout_marginEnd="2dp"/>
+
+        <!-- Reset -->
+        <Button
+            android:id="@+id/btn3DReset"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="↺ Reset"
+            android:textSize="9sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#222244"
+            android:layout_marginEnd="2dp"/>
+
+        <!-- Hide Info -->
+        <Button
+            android:id="@+id/btnToggleValues"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/btn_hide_info"
+            android:textSize="9sp"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#222244"
+            android:layout_marginEnd="2dp"/>
+
+        <!-- Grid ON/OFF -->
+        <ToggleButton
+            android:id="@+id/btnToggleGrid"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:textOn="Grid ON"
+            android:textOff="Grid OFF"
+            android:textSize="9sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#222244"/>
+
+    </LinearLayout>
+
+</FrameLayout>
